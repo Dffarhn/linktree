@@ -1,21 +1,9 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, DM_Mono } from "next/font/google";
+import { preload } from "react-dom";
 import { Preferences, PreferencesScript } from "@/components/Preferences";
+import { fontPreloads } from "@/lib/fonts";
+import "./fonts.css";
 import "./globals.css";
-
-const bricolage = Bricolage_Grotesque({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
-  variable: "--font-bricolage",
-  display: "swap",
-});
-
-const dmMono = DM_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  variable: "--font-dm-mono",
-  display: "swap",
-});
 
 const title = "Daffa Raihan · Links";
 const description =
@@ -53,8 +41,11 @@ export const viewport: Viewport = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  for (const font of fontPreloads) {
+    preload(font, { as: "font", type: "font/woff2", crossOrigin: "anonymous" });
+  }
   return (
-    <html lang="id" className={`${bricolage.variable} ${dmMono.variable}`} suppressHydrationWarning>
+    <html lang="id" suppressHydrationWarning>
       <body>
         <PreferencesScript />
         <Preferences />

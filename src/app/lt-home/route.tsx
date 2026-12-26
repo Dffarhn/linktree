@@ -1,55 +1,23 @@
-import { readdir, readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import path from "node:path";
 import Home from "../page";
 import RootLayout, { metadata } from "../layout";
 import { Preferences, PreferencesScript } from "@/components/Preferences";
+import { fontPreloads as fonts } from "@/lib/fonts";
+import fontCss from "../fonts.css?raw";
+import globalCss from "../globals.css?raw";
 
 export const revalidate = 60;
 
-async function findStyles(dir: string): Promise<string[]> {
-  const entries = await readdir(dir, { withFileTypes: true });
-  const files = await Promise.all(
-    entries.map(async (entry) => {
-      const full = path.join(dir, entry.name);
-      if (entry.isDirectory()) return findStyles(full);
-      return entry.name.endsWith(".css") ? [full] : [];
-    }),
-  );
-  return files.flat();
-}
-
-async function getAssets() {
-  const root = path.join(process.cwd(), ".next");
-  const staticDir = path.join(root, "static");
-  const styles: string[] = [];
-
-  for (const file of await findStyles(staticDir)) {
-    const css = await readFile(file, "utf8");
-    if (css.includes("@font-face") && css.includes(".hero{")) {
-      styles.push("/_next/static/" + path.relative(staticDir, file).split(path.sep).join("/"));
-    }
-  }
-  if (styles.length === 0) throw new Error("CSS halaman utama tidak ditemukan.");
-
-  const manifest = JSON.parse(
-    await readFile(path.join(root, "server", "next-font-manifest.json"), "utf8"),
-  ) as { app: Record<string, string[]> };
-  const fonts = [
-    ...new Set(
-      Object.entries(manifest.app)
-        .filter(([key]) => key.endsWith("/src/app/page"))
-        .flatMap(([, files]) => files),
-    ),
-  ].map((file) => `/_next/${file}`);
-
-  return { styles, fonts };
-}
+// CSS dibundel bersama route agar tersedia saat build dan regenerasi ISR,
+// tanpa bergantung pada struktur direktori aset statis yang dibuat adapter.
+const css = `${fontCss}\n${globalCss}`;
 
 export async function GET() {
+  if (!fontCss || !globalCss) throw new Error("CSS halaman utama tidak ditemukan.");
   const require = createRequire(path.join(process.cwd(), "package.json"));
   const { renderToStaticMarkup } = require("react-dom/server") as typeof import("react-dom/server");
-  const [{ styles, fonts }, home] = await Promise.all([getAssets(), Home()]);
+  const home = await Home();
 
   const title = String(metadata.title);
   const description = metadata.description ?? "";
@@ -64,9 +32,7 @@ export async function GET() {
       {fonts.map((font) => (
         <link key={font} rel="preload" href={font} as="font" type="font/woff2" crossOrigin="" />
       ))}
-      {styles.map((style) => (
-        <link key={style} rel="stylesheet" href={style} />
-      ))}
+      <style dangerouslySetInnerHTML={{ __html: css }} />
       <meta name="next-size-adjust" content="" />
       <meta name="theme-color" content="#f2f0e8" media="(prefers-color-scheme: light)" />
       <meta name="theme-color" content="#0e0f0c" media="(prefers-color-scheme: dark)" />

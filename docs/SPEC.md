@@ -6,7 +6,7 @@ Satu halaman untuk bio TikTok/Instagram: semua link Daffa, cepat dibuka di HP, d
 ## Stack
 - Next.js (App Router, TypeScript), CSS biasa (CSS Modules / globals.css)
 - `@supabase/supabase-js` + `@supabase/ssr`
-- `next/font` (Bricolage Grotesque, DM Mono)
+- Font lokal di `public/fonts` (Bricolage Grotesque, DM Mono)
 - Vercel Hobby, Supabase Free (satu proyek dipakai bersama `coffee`, tabel berawalan `lt_`)
 
 ## Halaman

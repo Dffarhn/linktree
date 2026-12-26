@@ -34,7 +34,7 @@ Konten link yang sudah ada memiliki terjemahan bawaan. Untuk link baru atau yang
 
 ## Pemeriksaan
 
-Pada build produksi, halaman utama `/` disajikan sebagai HTML ringan melalui `src/app/lt-home/route.tsx`, dengan komponen, desain, dan metadata yang sama. Data tetap diperbarui setiap 60 detik dan setelah perubahan di admin. Mode development menggunakan `src/app/page.tsx` secara langsung.
+Pada build produksi, halaman utama `/` disajikan sebagai HTML ringan melalui `src/app/lt-home/route.tsx`, dengan komponen, desain, dan metadata yang sama. CSS dibundel langsung ke dalam route tersebut, dan font Bricolage Grotesque serta DM Mono disajikan dari `public/fonts`, sehingga halaman tetap memiliki gaya dan font saat build maupun regenerasi ISR di Vercel. Data tetap diperbarui setiap 60 detik dan setelah perubahan di admin. Mode development menggunakan `src/app/page.tsx` secara langsung.
 
 ```bash
 npm run build

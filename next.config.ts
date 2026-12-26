@@ -1,7 +1,17 @@
 import type { NextConfig } from "next";
+import path from "node:path";
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  turbopack: {
+    rules: {
+      "*.css": {
+        condition: { query: "?raw" },
+        loaders: [path.join(process.cwd(), "scripts", "css-text-loader.cjs")],
+        type: "ecmascript",
+      },
+    },
+  },
   outputFileTracingIncludes: {
     "/lt-home": [
       "./node_modules/react/**/*",
@@ -21,6 +31,12 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      {
+        source: "/fonts/:path*",
+        headers: [
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      },
       {
         source: "/admin/:path*",
         headers: [

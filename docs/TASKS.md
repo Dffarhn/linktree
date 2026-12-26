@@ -13,7 +13,7 @@
 - [ ] 10. Deploy (lihat bawah) setelah pemilik setuju.
 
 ## Deploy
-1. Buat repo GitHub `linktree`, import ke Vercel sebagai proyek baru.
+1. Buat repo GitHub `linktree`, import ke Vercel sebagai proyek baru. `vercel.json` menetapkan framework Next.js, perintah build, dan deteksi otomatis direktori output. Root Directory di Vercel harus mengarah ke folder yang berisi `package.json`.
 2. Isi dua env variable di Vercel.
 3. Settings > Domains: tambah `linktree.daffaraihan.my.id`.
 4. Di DNS domain, buat CNAME `linktree` ke nilai yang ditampilkan Vercel.

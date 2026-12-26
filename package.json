@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/include-home-assets.mjs",
+    "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
     "test:rls": "node --env-file-if-exists=.env.local scripts/test-rls.mjs"
