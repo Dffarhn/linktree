@@ -68,8 +68,3 @@ body:has([data-admin]) .preferences+main{padding-top:24px}
 }
 
 
-/* teaser cerita: belum bisa diklik */
-.story{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:16px;border:1px dashed var(--signal);border-radius:14px;background:var(--card)}
-.story b{font-size:17px;font-weight:600;letter-spacing:-.01em}
-.story small{color:var(--muted);font:400 11.5px var(--font-dm-mono),monospace}
-.story-tag{font:500 10px var(--font-dm-mono),monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--signal)}

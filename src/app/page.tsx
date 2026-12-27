@@ -89,19 +89,18 @@ export default async function Home() {
           </Fragment>
         ))}
 
-        {/* TODO: jadikan <a href="https://story.daffaraihan.my.id"> saat domainnya sudah hidup. */}
         <h2>
           <Bi id="Cerita" en="Story" />
         </h2>
-        <div className="story">
-          <span className="story-tag">
-            <Bi id="Segera" en="Soon" />
+        <a className="press row featured" href="https://story.daffaraihan.my.id">
+          <span>
+            <b>
+              <Bi id="Cerita tentang saya" en="My story" />
+            </b>
+            <small>story.daffaraihan.my.id</small>
           </span>
-          <b>
-            <Bi id="Cerita tentang saya" en="My story" />
-          </b>
-          <small>story.daffaraihan.my.id</small>
-        </div>
+          <span className="go" aria-hidden="true">→</span>
+        </a>
 
         {groups.map(([group, items]) => (
           <Fragment key={`group-${group}`}>
