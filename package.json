@@ -7,7 +7,9 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test:rls": "node --env-file-if-exists=.env.local scripts/test-rls.mjs"
+    "test:rls": "node --env-file-if-exists=.env.local scripts/test-rls.mjs",
+    "model": "node model/buat.mjs",
+    "hero": "esbuild hero3d/main.js --bundle --format=esm --minify --outfile=public/hero3d.js"
   },
   "dependencies": {
     "@supabase/ssr": "0.12.7",
@@ -20,6 +22,8 @@
     "@types/node": "26.6.12",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0",
     "typescript": "7.1.2"
   }
 }

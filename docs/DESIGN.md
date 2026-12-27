@@ -25,3 +25,9 @@ Grup: `Karya`, `Temui saya` (tampil sebagai grid). Ikon dipilih dari host URL (i
 
 ## Admin
 Token sama, tanpa animasi dan hiasan. Tabel menjadi kartu di layar < 640px.
+
+## 3D di hero (Sculta)
+Benang kusut yang bisa digeser; diketuk: kusut mengempis, roket meluncur, kusut kembali ("Untangle it. Then ship it.").
+- Model: `model/*.sculta` -> `npm run model` -> `public/model/*.glb`
+- Adegan: `hero3d/main.js` -> `npm run hero` -> `public/hero3d.js` (hasil build ikut di-commit)
+- Dimuat setelah halaman selesai lewat `public/hero3d-loader.js` (halaman `/` statis, tanpa hidrasi React). Dilewati saat hemat data; diam bila `prefers-reduced-motion` atau animasi dijeda.
