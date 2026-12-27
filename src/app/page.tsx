@@ -69,17 +69,11 @@ export default async function Home() {
               <i></i>Jogja, ID
             </span>
           </div>
-          <button type="button" className="stage" id="hero3d" suppressHydrationWarning>
-            <span className="sr-only">
-              <T>Luncurkan roket</T>
-            </span>
-            <svg className="stage-fallback" viewBox="0 0 200 100" aria-hidden="true">
+          <div className="stage" id="hero3d" aria-hidden="true" suppressHydrationWarning>
+            <svg className="stage-fallback" viewBox="0 0 200 100">
               <path d="M20 60C50 0 90 100 100 45S150 10 130 55 60 70 80 30s90-5 100 30" />
             </svg>
-            <span className="stage-hint" aria-hidden="true">
-              <T>ketuk untuk ship</T>
-            </span>
-          </button>
+          </div>
           <script type="module" async src="/hero3d-loader.js" />
           <h1 lang="en">
             Untangle it.
