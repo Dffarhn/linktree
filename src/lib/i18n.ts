@@ -6,7 +6,7 @@ const english: Record<string, string> = {
   "Web, backend, dan produk yang dipakai orang.": "Web apps, backend systems, and products people use.",
   "Daffa Raihan, full-stack developer. Web, backend, dan produk yang dipakai orang.":
     "Daffa Raihan, full-stack developer. Web apps, backend systems, and products people use.",
-  "Jeda animasi latar": "Pause background animation",
+  "Jeda animasi": "Pause animation",
   "Karya": "Work",
   "Lagi dibikin": "In progress",
   "Temui saya": "Find me",

@@ -1,3 +1,2 @@
-# Benang kusut: dua simpul yang saling membelit (Z = atas)
-utama = tube([((1+0.42*cos(7*t))*cos(3*t), 0.45*sin(7*t)+0.12*sin(11*t), (1+0.42*cos(7*t))*sin(3*t)) for t in [2*pi*i/240 for i in range(241)]], r=0.085) | mat("acid", color=(0.74,1.0,0.08), roughness=0.45) | smooth()
-kedua = tube([((0.78+0.34*cos(3*t))*cos(2*t), 0.34*sin(3*t), (0.78+0.34*cos(3*t))*sin(2*t)) for t in [2*pi*i/120 for i in range(121)]], r=0.065) | rot(25,0,35) | mat("coral", color=(1.0,0.144,0.06), roughness=0.45) | smooth()
+# Satu simpul halus (trefoil). Material akhirnya diatur di hero3d/main.js.
+simpul = tube([((1+0.42*cos(3*t))*cos(2*t), 0.42*sin(3*t), (1+0.42*cos(3*t))*sin(2*t)) for t in [2*pi*i/150 for i in range(150)]], r=0.2, closed=True) | mat("biru", color=(0.03,0.095,1.0), roughness=0.2) | smooth()

@@ -1,3 +1,0 @@
-# Roda gigi kecil yang melayang
-badan = gear(10, m=0.16, h=0.34, bore=0.5) | rot(90,0,0) | mat("kertas", color=(0.89,0.87,0.8), roughness=0.55)
-cincin = torus(0.34, 0.085, segs=32, rings=10) | rot(90,0,0) | mat("acid", color=(0.74,1.0,0.08), roughness=0.5) | smooth()

@@ -26,8 +26,7 @@ Grup: `Karya`, `Temui saya` (tampil sebagai grid). Ikon dipilih dari host URL (i
 ## Admin
 Token sama, tanpa animasi dan hiasan. Tabel menjadi kartu di layar < 640px.
 
-## 3D di hero (Sculta)
-Berputar otomatis (8 detik): benang kusut bergetar, terurai jadi percikan, roket meluncur dengan jejak api, lalu kusut muncul lagi. Latar: planet bercincin, roda gigi, bintang, halo, garis orbit. Tanpa interaksi ketuk.
-- Model: `model/*.sculta` -> `npm run model` -> `public/model/*.glb`
-- Adegan: `hero3d/main.js` -> `npm run hero` -> `public/hero3d.js` (hasil build ikut di-commit)
-- Dimuat setelah halaman selesai lewat `public/hero3d-loader.js` (halaman `/` statis, tanpa hidrasi React). Dilewati saat hemat data; diam bila `prefers-reduced-motion` atau animasi dijeda.
+## Arah saat ini: tenang dan rapi (menggantikan bagian visual di atas)
+Latar netral, satu aksen biru, garis 1px tanpa bayangan, ikon satu warna, tanpa pita berjalan dan latar bergerak.
+Hero ringkas: satu simpul 3D (148px), nama, peran, moto. Hanya simpul yang bergerak (putar pelan).
+Model: `model/kusut.sculta` -> `npm run model`. Adegan: `hero3d/main.js` -> `npm run hero`.

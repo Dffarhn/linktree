@@ -1,6 +1,5 @@
 import { Fragment } from "react";
-import { LinkIcon, MapIllustration } from "@/components/LinkIcon";
-import { LiveBackground } from "@/components/LiveBackground";
+import { LinkIcon } from "@/components/LinkIcon";
 import { ReferrerTracker } from "@/components/ReferrerTracker";
 import { Bi, T } from "@/components/T";
 import type { LinkItem } from "@/data/fallback-links";
@@ -60,36 +59,17 @@ export default async function Home() {
 
   return (
     <>
-      <LiveBackground />
       <main className="home">
         <header className="hero">
-          <div className="top">
-            <span className="mono">DR</span>
-            <span className="live">
-              <i></i>Jogja, ID
-            </span>
-          </div>
           <div className="stage" id="hero3d" aria-hidden="true" suppressHydrationWarning>
-            <svg className="stage-fallback" viewBox="0 0 200 100">
-              <path d="M20 60C50 0 90 100 100 45S150 10 130 55 60 70 80 30s90-5 100 30" />
-            </svg>
+            <span className="stage-fallback" />
           </div>
           <script type="module" async src="/hero3d-loader.js" />
-          <h1 lang="en">
-            Untangle it.
-            <br />
-            <em>Then ship it.</em>
-          </h1>
-          <p>
-            <b>Daffa Raihan</b>, full-stack developer.{" "}
-            <T>Web, backend, dan produk yang dipakai orang.</T>
+          <h1>Daffa Raihan</h1>
+          <p className="role">Full-stack developer · Jogja</p>
+          <p className="motto" lang="en">
+            Untangle it. Then ship it.
           </p>
-          <div className="tape" aria-hidden="true">
-            <div>
-              Web app<b>✳</b>Backend<b>✳</b>CI/CD<b>✳</b>AI agent<b>✳</b>Web app<b>✳</b>Backend<b>✳</b>CI/CD
-              <b>✳</b>AI agent<b>✳</b>
-            </div>
-          </div>
         </header>
 
         {featured.map(([group, items]) => (
@@ -98,14 +78,12 @@ export default async function Home() {
             {items.map((link, index) => (
               <a
                 key={link.id}
-                className={`press feature${index > 0 ? " feature-next" : ""}`}
+                className="press row featured"
                 href={`/go/${link.id}`}
               >
-                <MapIllustration />
-                <span className="body">
-                  <span><LinkText link={link} /></span>
-                  <span className="go" aria-hidden="true">→</span>
-                </span>
+                <LinkIcon url={link.url} />
+                <span><LinkText link={link} /></span>
+                <span className="go" aria-hidden="true">→</span>
               </a>
             ))}
           </Fragment>
@@ -147,7 +125,7 @@ export default async function Home() {
           <input className="background-toggle" type="checkbox" id="pause-background" />
           <label className="background-toggle-label" htmlFor="pause-background">
             <span className="toggle-indicator" aria-hidden="true" />
-            <T>Jeda animasi latar</T>
+            <T>Jeda animasi</T>
           </label>
           <ReferrerTracker />
         </footer>

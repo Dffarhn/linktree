@@ -1,4 +1,0 @@
-# Planet bercincin di latar belakang (Z = atas)
-bola = sphere(0.9) | mat("coral", color=(1.0,0.144,0.06), roughness=0.7) | smooth()
-cincin = torus(1.45, 0.075, segs=72, rings=10) | rot(18,-20,0) | mat("acid", color=(0.74,1.0,0.08), roughness=0.5) | smooth()
-bulan = sphere(0.17) | move(1.35,-0.4,0.95) | mat("kertas", color=(0.89,0.87,0.8), roughness=0.8) | smooth()

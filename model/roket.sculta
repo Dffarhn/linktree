@@ -1,7 +1,0 @@
-# Roket yang meluncur setelah kusutnya beres (Z = atas)
-badan = cyl(0.36, 1.1, segs=40, z0=-0.55) | mat("kertas", color=(0.89,0.87,0.8), roughness=0.5) | smooth()
-hidung = cone(0.36, 0.02, 0.6, segs=40) | move(0,0,0.85) | mat("coral", color=(1.0,0.144,0.06), roughness=0.45) | smooth()
-jendela = torus(0.14, 0.045, segs=32, rings=10) | rot(90,0,0) | move(0,-0.36,0.18) | mat("tinta", color=(0.009,0.01,0.007), roughness=0.5) | smooth()
-kaca = sphere(0.12) | move(0,-0.31,0.18) | mat("acid", color=(0.74,1.0,0.08), roughness=0.2) | smooth()
-sirip = [box(0.34, 0.08, 0.46) | move(0.46, 0, -0.42) | rot(0,0,120*i) for i in range(3)] | mat("coral", color=(1.0,0.144,0.06), roughness=0.45)
-api = cone(0.22, 0.01, 0.55, segs=24) | rot(180,0,0) | move(0,0,-0.82) | mat("acid", color=(0.74,1.0,0.08), roughness=0.3) | smooth()
